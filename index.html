@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Interativo sobre Transtorno Depressivo Maior</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        /* Active state for sidebar links */
+        .sidebar-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Cover Screen -->
+    <div id="cover-screen" class="fixed inset-0 flex flex-col items-center justify-center p-4 text-white z-50 transition-opacity duration-1000 ease-in-out bg-cover bg-center" style="background-image: url('https://i.imgur.com/tufgwWU.jpeg');">
+        <!-- Overlay for better text readability -->
+        <div class="absolute inset-0 bg-blue-900 opacity-60"></div>
+
+        <div class="relative z-10 text-center animate-fade-in">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Bem-vindo(a)!</h1>
+            <p class="text-lg md:text-2xl mb-2">Curso Interativo sobre</p>
+            <h2 class="text-3xl md:text-5xl font-bold mb-8 text-yellow-300">Transtorno Depressivo Maior</h2>
+            <p class="max-w-2xl mx-auto mb-10 text-blue-100">
+                Este é um plano educacional interativo baseado no protocolo clínico para TDM. Explore os módulos para aprender sobre diagnóstico, tratamento e acompanhamento.
+            </p>
+            <button id="enter-course-btn" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-yellow-300 hover:text-blue-800 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Iniciar Curso
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content (initially hidden) -->
+    <div id="main-content" class="hidden flex-col md:flex-row min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-full md:w-64 bg-white shadow-lg md:h-screen md:sticky md:top-0">
+            <div class="p-6">
+                <a href="#" id="home-link" class="cursor-pointer">
+                    <h1 class="text-2xl font-bold text-blue-600">Curso TDM</h1>
+                </a>
+                <p class="text-sm text-gray-500 mt-1">Plano Educacional</p>
+            </div>
+            <nav id="nav-links" class="mt-4 px-3 pb-4">
+                <a href="#modulo1" class="sidebar-link active flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Introdução
+                </a>
+                <a href="#modulo2" class="sidebar-link flex items-center mt-2 px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    Diagnóstico
+                </a>
+                <a href="#modulo3" class="sidebar-link flex items-center mt-2 px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">
+                     <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h12A2.25 2.25 0 0 0 20.25 14.25V3.75M16.5 18.75h-9" /></svg>
+                    Questionário PHQ-9
+                </a>
+                <a href="#modulo4" class="sidebar-link flex items-center mt-2 px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.085a2 2 0 00-1.736.93L5.5 8m7 2H5.5m7 2v.085a2 2 0 01-1.736 1.93l-4.5 1A2 2 0 012 16.5V12a2 2 0 012-2h4.5m7 2h-4.5"></path></svg>
+                    Tratamento
+                </a>
+                <a href="#modulo5" class="sidebar-link flex items-center mt-2 px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">
+                     <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10.5 11.25h3M12 15h.008" /></svg>
+                    Farmacoterapia
+                </a>
+                <a href="#modulo6" class="sidebar-link flex items-center mt-2 px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Acompanhamento
+                </a>
+                <a href="#modulo7" class="sidebar-link flex items-center mt-2 px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                    </svg>
+                    Protocolo Completo
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 sm:p-6 md:p-10">
+            <!-- Módulo 1: Introdução -->
+            <section id="modulo1" class="module space-y-6">
+                <h2 class="text-3xl font-bold border-b-2 border-blue-500 pb-2">Módulo 1: Introdução ao Transtorno Depressivo Maior (TDM)</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">O que é o TDM?</h3>
+                    <p>O Transtorno Depressivo Maior (TDM) é um transtorno psiquiátrico caracterizado por alterações profundas no afeto, gerando perda da capacidade de sentir prazer (anedonia). O seu impacto, no entanto, vai além dos sintomas emocionais, causando prejuízos cognitivos, alteração da energia e sintomas neurovegetativos. Esse quadro causa importante sofrimento e reduz a capacidade de executar as tarefas do quotidiano, o que se designa "prejuízo funcional".</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-blue-700 mb-3">Prevalência e Impacto</h3>
+                        <p>A depressão maior é um dos transtornos psiquiátricos mais comuns e incapacitantes a nível global. Cerca de 12% da população mundial apresenta depressão maior em algum momento da vida. As mulheres são afetadas até 3 vezes mais do que os homens, a partir do início da adolescência.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-blue-700 mb-3">Conceitos Importantes</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><span class="font-semibold">Resposta:</span> Redução de ≥50% nos sintomas.</li>
+                            <li><span class="font-semibold">Remissão:</span> Redução estável dos sintomas para abaixo do limiar de diagnóstico.</li>
+                            <li><span class="font-semibold">Recuperação:</span> Remissão sustentada por 8 a 24 semanas.</li>
+                            <li><span class="font-semibold">Recaída:</span> Retorno dos sintomas antes da recuperação.</li>
+                            <li><span class="font-semibold">Recorrência:</span> Início de um novo episódio após a recuperação.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-300 p-4 rounded-r-lg">
+                    <p class="text-sm italic text-blue-800">
+                        <strong>Nota:</strong> Este é um resumo do Protocolo. Para dúvidas ou aprofundamento, consulte o protocolo completo na última aba desta página.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Módulo 2: Diagnóstico -->
+            <section id="modulo2" class="module hidden space-y-6">
+                <h2 class="text-3xl font-bold border-b-2 border-blue-500 pb-2">Módulo 2: Diagnóstico e Curso da Doença</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Critérios Diagnósticos (DSM-5)</h3>
+                    <p class="mb-4">Para diagnosticar um episódio depressivo maior, é necessário que o paciente apresente, por no mínimo 14 dias consecutivos, 5 ou mais dos seguintes sintomas, sendo obrigatório a presença de <span class="font-semibold">humor deprimido</span> ou <span class="font-semibold">anedonia</span>:</p>
+                    <ul class="list-disc list-inside space-y-2 bg-blue-50 p-4 rounded-md">
+                        <li>Humor deprimido na maior parte do dia.</li>
+                        <li>Diminuição acentuada do interesse ou prazer.</li>
+                        <li>Perda ou ganho significativo de peso, ou alteração do apetite.</li>
+                        <li>Insónia ou hipersónia.</li>
+                        <li>Agitação ou retardo psicomotor.</li>
+                        <li>Fadiga ou perda de energia.</li>
+                        <li>Sentimentos de inutilidade ou culpa excessiva.</li>
+                        <li>Dificuldade de concentração ou indecisão.</li>
+                        <li>Pensamentos recorrentes de morte ou ideação suicida.</li>
+                    </ul>
+                    <p class="mt-4 text-sm text-gray-600"><strong>Importante:</strong> Os sintomas devem causar sofrimento clinicamente significativo ou prejuízo no funcionamento e não podem ser atribuídos a outras substâncias ou condições médicas.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Risco de Recorrência</h3>
+                    <p class="mb-4">A depressão maior é frequentemente recorrente. O diagnóstico e tratamento precoces são essenciais para prevenir a sua recorrência.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left rounded-lg">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="p-3 font-semibold">Situação do Paciente</th>
+                                    <th class="p-3 font-semibold">Risco de Recorrência</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-3">Após 1º episódio (em 2 anos)</td>
+                                    <td class="p-3 font-bold text-red-600">>40%</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-3">Após 2 episódios (em 5 anos)</td>
+                                    <td class="p-3 font-bold text-red-600">~75%</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">Após 3 ou mais episódios</td>
+                                    <td class="p-3 font-bold text-red-600">>90%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                     <p class="mt-4 text-center font-semibold italic text-blue-800">Lembre-se: depressão gera mais depressão!</p>
+                </div>
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-300 p-4 rounded-r-lg">
+                    <p class="text-sm italic text-blue-800">
+                        <strong>Nota:</strong> Este é um resumo do Protocolo. Para dúvidas ou aprofundamento, consulte o protocolo completo na última aba desta página.
+                    </p>
+                </div>
+            </section>
+            
+            <!-- Módulo 3: Questionário PHQ-9 -->
+            <section id="modulo3" class="module hidden space-y-6">
+                <h2 class="text-3xl font-bold border-b-2 border-blue-500 pb-2">Módulo 3: Ferramenta de Monitoramento (PHQ-9)</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Questionário Sobre a Saúde do Paciente (PHQ-9)</h3>
+                    <p class="mb-4">Esta é uma ferramenta para monitorizar os sintomas de depressão. Responda com base em como se sentiu nas <strong>últimas 2 semanas</strong>.</p>
+                    
+                    <form id="phq9-form" class="space-y-6">
+                        <!-- Pergunta 1 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">1. Pouco interesse ou pouco prazer em fazer as coisas.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q1" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q1" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q1" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q1" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                         <!-- Pergunta 2 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">2. Sentir-se "para baixo", deprimido(a) ou sem perspetiva.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q2" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q2" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q2" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q2" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                        <!-- Pergunta 3 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">3. Dificuldade para adormecer ou permanecer a dormir, ou dormir mais do que o costume.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q3" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q3" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q3" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q3" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                        <!-- Pergunta 4 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">4. Sentir-se cansado(a) ou com pouca energia.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q4" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q4" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q4" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q4" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                        <!-- Pergunta 5 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">5. Falta de apetite ou comendo demais.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q5" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q5" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q5" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q5" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                        <!-- Pergunta 6 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">6. Sentir-se mal consigo mesmo(a) - ou achar que é um fracasso ou que dececionou a sua família ou a si mesmo(a).</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q6" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q6" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q6" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q6" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                        <!-- Pergunta 7 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">7. Dificuldade para se concentrar nas coisas, como ler o jornal ou ver televisão.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q7" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q7" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q7" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q7" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                        <!-- Pergunta 8 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">8. Lentidão para se movimentar ou falar, a ponto de as outras pessoas perceberem? Ou o oposto - estar tão agitado(a) ou inquieto(a) que você fica a andar de um lado para o outro muito mais do que de costume.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q8" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q8" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q8" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q8" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+                        <!-- Pergunta 9 -->
+                        <div class="p-4 border rounded-lg">
+                            <p class="font-medium mb-2">9. Pensar em se ferir de alguma maneira ou que seria melhor estar morto(a).</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center"><input type="radio" name="q9" value="0" class="mr-2" required> Nenhuma vez</label>
+                                <label class="flex items-center"><input type="radio" name="q9" value="1" class="mr-2"> Vários dias</label>
+                                <label class="flex items-center"><input type="radio" name="q9" value="2" class="mr-2"> Mais da metade dos dias</label>
+                                <label class="flex items-center"><input type="radio" name="q9" value="3" class="mr-2"> Quase todos os dias</label>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                             <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">Calcular Pontuação</button>
+                             <button type="reset" id="reset-phq9" class="bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg hover:bg-gray-400 transition-colors">Limpar</button>
+                        </div>
+                    </form>
+                    
+                    <div id="phq9-result" class="mt-6 hidden">
+                        <h4 class="text-lg font-semibold">Resultado:</h4>
+                        <div id="result-content" class="mt-2 text-lg bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-md">
+                            <p>Sua pontuação total é: <strong id="total-score"></strong></p>
+                            <p>Gravidade da Depressão: <strong id="severity-level"></strong></p>
+                        </div>
+                         <p class="text-sm mt-4 text-gray-600"><strong>Atenção:</strong> Este questionário é uma ferramenta de rastreamento e não substitui o diagnóstico de um profissional de saúde qualificado.</p>
+                    </div>
+                </div>
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-300 p-4 rounded-r-lg">
+                    <p class="text-sm italic text-blue-800">
+                        <strong>Nota:</strong> Este é um resumo do Protocolo. Para dúvidas ou aprofundamento, consulte o protocolo completo na última aba desta página.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Módulo 4: Tratamento -->
+            <section id="modulo4" class="module hidden space-y-6">
+                 <h2 class="text-3xl font-bold border-b-2 border-blue-500 pb-2">Módulo 4: Objetivos e Abordagens de Tratamento</h2>
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Metas Principais do Tratamento</h3>
+                     <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Restaurar o funcionamento basal:</strong> Permitir que o paciente retome as suas atividades sociais, profissionais e familiares.</li>
+                        <li><strong>Induzir remissão dos sintomas:</strong> Alcançar a ausência ou quase ausência de sintomas depressivos.</li>
+                        <li><strong>Prevenir recaídas:</strong> Reduzir a probabilidade de retorno dos sintomas após a melhora inicial.</li>
+                    </ul>
+                 </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Escolha do Tratamento</h3>
+                    <p>A decisão deve ser partilhada entre o paciente e o profissional de saúde, considerando a gravidade, as evidências e as preferências individuais.</p>
+                    <ul class="mt-4 space-y-3">
+                        <li><strong>Casos Leves:</strong> A psicoterapia é a primeira escolha. Exercícios e medicina alternativa são possibilidades. Psicofármacos podem ser considerados.</li>
+                        <li><strong>Casos a partir de Grau Moderado:</strong> A combinação de psicoterapia e antidepressivos tem o maior respaldo científico.</li>
+                    </ul>
+                 </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Intervenções no Estilo de Vida</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left rounded-lg">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="p-3 font-semibold">Linha de Tratamento</th>
+                                    <th class="p-3 font-semibold">Intervenção</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-3 font-medium">Primeira Linha</td>
+                                    <td class="p-3">Exercício supervisionado (leve a moderado, 3-4x/semana).</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-3 font-medium">Segunda Linha</td>
+                                    <td class="p-3">Higiene do sono e Terapia Cognitivo-Comportamental (TCC).</td>
+                                </tr>
+                                 <tr>
+                                    <td class="p-3 font-medium">Terceira Linha</td>
+                                    <td class="p-3">Dieta saudável (mediterrânea) e terapia de vigília.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-300 p-4 rounded-r-lg">
+                    <p class="text-sm italic text-blue-800">
+                        <strong>Nota:</strong> Este é um resumo do Protocolo. Para dúvidas ou aprofundamento, consulte o protocolo completo na última aba desta página.
+                    </p>
+                </div>
+            </section>
+            
+            <!-- Módulo 5: Farmacoterapia -->
+            <section id="modulo5" class="module hidden space-y-6">
+                <h2 class="text-3xl font-bold border-b-2 border-blue-500 pb-2">Módulo 5: Guia de Farmacoterapia</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Critérios para Escolha do Antidepressivo</h3>
+                    <p>Todos os antidepressivos de primeira linha (ISRS, IRSN, bupropiona, mirtazapina) demonstraram eficácia semelhante. A escolha deve considerar:</p>
+                     <ul class="list-disc list-inside space-y-2 mt-2">
+                        <li>Perfil de efeitos adversos.</li>
+                        <li>Comorbilidades do paciente.</li>
+                        <li>Histórico de tratamentos anteriores.</li>
+                        <li>Preferência do paciente e custo.</li>
+                    </ul>
+                    <p class="mt-3 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+                        Os <strong>ISRS</strong> (Inibidores Seletivos da Recaptação de Serotonina) são geralmente a escolha inicial preferencial devido ao baixo risco de toxicidade e boa tolerabilidade.
+                    </p>
+                </div>
+                
+                <!-- New Medication List Section -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-4">Listagem de Antidepressivos</h3>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <button id="btn-primeira-linha" class="toggle-meds-btn bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                            Antidepressivos de Primeira Linha
+                        </button>
+                        <button id="btn-segunda-linha" class="toggle-meds-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors">
+                            Antidepressivos de Segunda Linha
+                        </button>
+                    </div>
+
+                    <!-- First-line Medications List -->
+                    <div id="lista-primeira-linha" class="meds-list space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 border-b pb-1 mb-2">ISRS (Inibidores Seletivos da Recaptação de Serotonina)</h4>
+                            <ul class="list-disc list-inside grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2">
+                                <li>Citalopram <span class="text-sm text-gray-500 ml-2">(20-40 mg)</span></li>
+                                <li>Escitalopram <span class="text-sm text-gray-500 ml-2">(10-20 mg)</span></li>
+                                <li>Fluoxetina <span class="text-sm text-gray-500 ml-2">(20-60 mg)</span></li>
+                                <li>Fluvoxamina <span class="text-sm text-gray-500 ml-2">(100-300 mg)</span></li>
+                                <li>Paroxetina <span class="text-sm text-gray-500 ml-2">(20-50 mg)</span></li>
+                                <li>Sertralina <span class="text-sm text-gray-500 ml-2">(50-200 mg)</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 border-b pb-1 mb-2">IRSN (Inibidores da Recaptação de Serotonina e Noradrenalina)</h4>
+                            <ul class="list-disc list-inside grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2">
+                                <li>Desvenlafaxina <span class="text-sm text-gray-500 ml-2">(50-100 mg)</span></li>
+                                <li>Duloxetina <span class="text-sm text-gray-500 ml-2">(60-120 mg)</span></li>
+                                <li>Venlafaxina <span class="text-sm text-gray-500 ml-2">(75-225 mg)</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 border-b pb-1 mb-2">Outros</h4>
+                            <ul class="list-disc list-inside grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2">
+                                <li>Agomelatina <span class="text-sm text-gray-500 ml-2">(25-50 mg)</span></li>
+                                <li>Bupropiona <span class="text-sm text-gray-500 ml-2">(150-450 mg)</span></li>
+                                <li>Mirtazapina <span class="text-sm text-gray-500 ml-2">(30-60 mg)</span></li>
+                                <li>Vortioxetina <span class="text-sm text-gray-500 ml-2">(10-20 mg)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Second-line Medications List (Hidden by default) -->
+                    <div id="lista-segunda-linha" class="meds-list hidden space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 border-b pb-1 mb-2">Tricíclicos (ADTs)</h4>
+                            <ul class="list-disc list-inside grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2">
+                                <li>Amitriptilina <span class="text-sm text-gray-500 ml-2">(75-300 mg)</span></li>
+                                <li>Clomipramina <span class="text-sm text-gray-500 ml-2">(150-300 mg)</span></li>
+                                <li>Desipramina <span class="text-sm text-gray-500 ml-2">(100-300 mg)</span></li>
+                                <li>Doxepina <span class="text-sm text-gray-500 ml-2">(75-300 mg)</span></li>
+                                <li>Imipramina <span class="text-sm text-gray-500 ml-2">(75-300 mg)</span></li>
+                                <li>Nortriptilina <span class="text-sm text-gray-500 ml-2">(75-150 mg)</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-gray-800 border-b pb-1 mb-2">Outros</h4>
+                            <ul class="list-disc list-inside grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2">
+                                <li>Trazodona <span class="text-sm text-gray-500 ml-2">(150-400 mg)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Quando NÃO escolher um ISRS?</h3>
+                    <p class="mb-4">Em situações clínicas específicas, outros antidepressivos podem ser mais indicados. Veja alguns exemplos:</p>
+                     <div class="overflow-x-auto">
+                        <table class="w-full text-left rounded-lg">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="p-3 font-semibold">Característica Clínica</th>
+                                    <th class="p-3 font-semibold">Opção Potencial</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b"><td class="p-3">Insônia grave / necessidade de sedação</td><td class="p-3 font-medium">Mirtazapina</td></tr>
+                                <tr class="border-b"><td class="p-3">Hipersônia / fadiga</td><td class="p-3 font-medium">Bupropiona</td></tr>
+                                <tr class="border-b"><td class="p-3">Dor neuropática crônica associada</td><td class="p-3 font-medium">IRSN (Duloxetina), Tricíclicos</td></tr>
+                                <tr class="border-b"><td class="p-3">Intolerância à disfunção sexual dos ISRS</td><td class="p-3 font-medium">Bupropiona, Mirtazapina, Vortioxetina</td></tr>
+                                <tr><td class="p-3">Cessação do tabagismo</td><td class="p-3 font-medium">Bupropiona</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-300 p-4 rounded-r-lg">
+                    <p class="text-sm italic text-blue-800">
+                        <strong>Nota:</strong> Este é um resumo do Protocolo. Para dúvidas ou aprofundamento, consulte o protocolo completo na última aba desta página.
+                    </p>
+                </div>
+            </section>
+            
+            <!-- Módulo 6: Acompanhamento -->
+            <section id="modulo6" class="module hidden space-y-6">
+                <h2 class="text-3xl font-bold border-b-2 border-blue-500 pb-2">Módulo 6: Acompanhamento e Prevenção de Recorrência</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Estratégia de Dose e Titulação</h3>
+                     <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Iniciar com dose baixa:</strong> Reduz os efeitos colaterais iniciais e melhora a tolerabilidade.</li>
+                        <li><strong>Titulação gradual:</strong> Aumentar a dose progressivamente, conforme tolerância, até alcançar a dose terapêutica.</li>
+                        <li><strong>Ajuste de dose:</strong> Se não houver resposta após 2-4 semanas na dose mínima, aumentar gradualmente.</li>
+                    </ul>
+                </div>
+                
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Fatores Associados à Resposta Inadequada</h3>
+                     <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold">Fatores Clínicos</h4>
+                            <ul class="list-disc list-inside text-sm mt-2">
+                                <li>Diagnóstico incorreto (ex: transtorno bipolar)</li>
+                                <li>Comorbidades (ansiedade, TDAH, doenças da tiroide)</li>
+                                <li>Estressores agudos ou crónicos</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Fatores do Tratamento</h4>
+                            <ul class="list-disc list-inside text-sm mt-2">
+                                <li>Dose inadequada ou duração insuficiente</li>
+                                <li>Baixa adesão ao tratamento</li>
+                                <li>Efeitos colaterais mascarando sintomas</li>
+                            </ul>
+                        </div>
+                     </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-700 mb-3">Duração do Tratamento de Manutenção</h3>
+                    <p>Após a remissão, a farmacoterapia ou psicoterapia são eficazes para prevenir a recorrência.</p>
+                     <ul class="list-disc list-inside mt-2 space-y-2">
+                         <li><strong>Pacientes sem fatores de risco:</strong> Manutenção por 6 a 12 meses após a remissão.</li>
+                         <li><strong>Pacientes com fatores de risco:</strong> Manutenção por 2 anos ou mais. Em casos de recorrência frequente, pode ser indefinida.</li>
+                     </ul>
+                </div>
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-300 p-4 rounded-r-lg">
+                    <p class="text-sm italic text-blue-800">
+                        <strong>Nota:</strong> Este é um resumo do Protocolo. Para dúvidas ou aprofundamento, consulte o protocolo completo na última aba desta página.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Módulo 7: Protocolo Completo -->
+            <section id="modulo7" class="module hidden space-y-6">
+                <h2 class="text-3xl font-bold border-b-2 border-blue-500 pb-2">Módulo 7: Protocolo Completo</h2>
+                <div class="bg-white p-2 md:p-4 rounded-lg shadow-md">
+                    <p class="mb-4 text-center text-gray-600">O documento completo do protocolo está disponível abaixo para visualização e download.</p>
+                    <div class="w-full h-[80vh] border rounded-lg overflow-hidden">
+                        <iframe src="https://drive.google.com/file/d/1iNh5ntZ0Ej4ZJqnLvYEUVjyjJvz6rCYo/preview" class="w-full h-full" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const coverScreen = document.getElementById('cover-screen');
+            const enterCourseBtn = document.getElementById('enter-course-btn');
+            const mainContent = document.getElementById('main-content');
+            const navLinks = document.querySelectorAll('.sidebar-link');
+            const modules = document.querySelectorAll('.module');
+            const homeLink = document.getElementById('home-link');
+
+            // --- Home Link Logic ---
+            homeLink.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Hide main content
+                mainContent.classList.add('hidden');
+                mainContent.classList.remove('flex');
+                
+                // Show cover screen and fade it in
+                coverScreen.style.display = 'flex';
+                // Use a tiny timeout to ensure the display property is applied before the transition starts
+                setTimeout(() => {
+                    coverScreen.classList.remove('opacity-0');
+                }, 10);
+
+                // Reset to the first module for the next visit
+                switchModule('#modulo1');
+            });
+
+            // --- Cover Screen Logic ---
+            enterCourseBtn.addEventListener('click', () => {
+                // Fade out cover screen
+                coverScreen.classList.add('opacity-0');
+                
+                // After the transition, hide it completely and show main content
+                setTimeout(() => {
+                    coverScreen.style.display = 'none';
+                    mainContent.classList.remove('hidden');
+                    mainContent.classList.add('flex');
+                }, 1000); // Must match the duration-1000 class
+            });
+
+            // --- Module Navigation Logic ---
+            function switchModule(hash) {
+                modules.forEach(module => module.classList.add('hidden'));
+                navLinks.forEach(link => link.classList.remove('active'));
+
+                const targetModule = document.querySelector(hash);
+                const targetLink = document.querySelector(`a[href="${hash}"]`);
+
+                if (targetModule) {
+                    targetModule.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }
+                if (targetLink) {
+                    targetLink.classList.add('active');
+                }
+            }
+
+            const initialHash = '#modulo1';
+            // Set initial state for modules (module1 active) but don't show it yet
+            switchModule(initialHash);
+            // Hide all modules again until cover is dismissed
+            modules.forEach(module => module.classList.add('hidden'));
+            // Manually show the first module when the content is revealed
+            document.querySelector('#modulo1').classList.remove('hidden');
+
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const hash = link.getAttribute('href');
+                    history.pushState(null, null, hash);
+                    switchModule(hash);
+                });
+            });
+            
+            window.addEventListener('popstate', () => {
+                const hash = window.location.hash || '#modulo1';
+                switchModule(hash);
+            });
+            
+            // PHQ-9 Form Logic
+            const phq9Form = document.getElementById('phq9-form');
+            const resultDiv = document.getElementById('phq9-result');
+            const totalScoreEl = document.getElementById('total-score');
+            const severityLevelEl = document.getElementById('severity-level');
+            const resultContent = document.getElementById('result-content');
+
+            phq9Form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let totalScore = 0;
+                const formData = new FormData(phq9Form);
+                for (let value of formData.values()) {
+                    totalScore += parseInt(value, 10);
+                }
+
+                let severity = '';
+                let severityColorClass = '';
+                if (totalScore <= 4) {
+                    severity = 'Ausente ou mínima';
+                    severityColorClass = 'bg-green-100 border-green-500 text-green-700';
+                } else if (totalScore <= 9) {
+                    severity = 'Leve';
+                    severityColorClass = 'bg-yellow-100 border-yellow-500 text-yellow-700';
+                } else if (totalScore <= 14) {
+                    severity = 'Moderada';
+                    severityColorClass = 'bg-orange-100 border-orange-500 text-orange-700';
+                } else if (totalScore <= 19) {
+                    severity = 'Moderadamente grave';
+                    severityColorClass = 'bg-red-100 border-red-500 text-red-700';
+                } else {
+                    severity = 'Grave';
+                    severityColorClass = 'bg-red-200 border-red-600 text-red-800';
+                }
+
+                totalScoreEl.textContent = totalScore;
+                severityLevelEl.textContent = severity;
+                
+                resultContent.className = `mt-2 text-lg p-4 rounded-md border-l-4 ${severityColorClass}`;
+                resultDiv.classList.remove('hidden');
+            });
+
+            document.getElementById('reset-phq9').addEventListener('click', () => {
+                resultDiv.classList.add('hidden');
+                phq9Form.reset();
+            });
+
+            // --- Medication List Toggle Logic ---
+            const btnPrimeiraLinha = document.getElementById('btn-primeira-linha');
+            const btnSegundaLinha = document.getElementById('btn-segunda-linha');
+            const listaPrimeiraLinha = document.getElementById('lista-primeira-linha');
+            const listaSegundaLinha = document.getElementById('lista-segunda-linha');
+
+            btnPrimeiraLinha.addEventListener('click', () => {
+                listaPrimeiraLinha.classList.remove('hidden');
+                listaSegundaLinha.classList.add('hidden');
+                // Style active button
+                btnPrimeiraLinha.classList.add('bg-blue-600', 'text-white');
+                btnPrimeiraLinha.classList.remove('bg-gray-200', 'text-gray-800');
+                btnSegundaLinha.classList.remove('bg-blue-600', 'text-white');
+                btnSegundaLinha.classList.add('bg-gray-200', 'text-gray-800');
+            });
+
+            btnSegundaLinha.addEventListener('click', () => {
+                listaSegundaLinha.classList.remove('hidden');
+                listaPrimeiraLinha.classList.add('hidden');
+                // Style active button
+                btnSegundaLinha.classList.add('bg-blue-600', 'text-white');
+                btnSegundaLinha.classList.remove('bg-gray-200', 'text-gray-800');
+                btnPrimeiraLinha.classList.remove('bg-blue-600', 'text-white');
+                btnPrimeiraLinha.classList.add('bg-gray-200', 'text-gray-800');
+            });
+        });
+    </script>
+</body>
+</html>
+
